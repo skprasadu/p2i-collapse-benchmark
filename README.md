@@ -53,6 +53,7 @@ mkdir -p pipeline/data && curl -L https://huggingface.co/datasets/KAIST-SmartDes
 modal deploy pipeline/modal_step2.py && modal deploy pipeline/modal_dataset.py
 python pipeline/dataset_launch.py v2 25      # detached run; the second argument is the US$ budget cap
 modal volume get deepjeb-envelope /ds pipeline/evidence/ds_v2   # results land on the Modal Volume
+# or skip the solves: the published results are in the dataset's raw/results/
 DS_DIR=evidence/ds_v2 python pipeline/learned_model.py pipeline/data/bracket_labels.csv B
 ```
 
@@ -61,7 +62,7 @@ The run is idempotent: relaunching skips brackets that already have a result.
 ## Data and licences
 
 - **Code:** MIT ([LICENSE](LICENSE)).
-- **Labels:** the collapse labels are released separately on Hugging Face (link to follow) under CC BY-NC-SA 4.0.
+- **Labels:** [praskrishna/p2i-collapse-envelopes](https://huggingface.co/datasets/praskrishna/p2i-collapse-envelopes) on Hugging Face, CC BY-NC-SA 4.0. Rebuild it from pipeline output with `pipeline/export_dataset.py`.
 - **Geometry:** the brackets are from [DeepJEB](https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB) (ODC-By), which derives from [SimJEB](https://arxiv.org/abs/2105.03534). SimJEB's CAD files come from the GE Jet Engine Bracket Challenge and are licensed by GrabCAD for non-commercial use. The non-commercial label licence follows from that.
 - This repository contains no DeepJEB files. The pipeline downloads them from the source.
 

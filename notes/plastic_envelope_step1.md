@@ -1,6 +1,6 @@
 # Plastic-reserve envelope — Step 1: linear parity and first-yield envelope (DeepJEB 10_30)
 
-Hypothesis and gates: [plastic_reserve_envelope_math.md](./plastic_reserve_envelope_math.md). Code: [pipeline/](../pipeline/). Raw output: [evidence/step1_10_30.json](https://huggingface.co/datasets/HF_ORG/p2i-collapse-envelopes/tree/main/evidence/step1_10_30.json).
+Hypothesis and gates: [plastic_reserve_envelope_math.md](./plastic_reserve_envelope_math.md). Code: [pipeline/](../pipeline/). Raw output: `step1_10_30.json` (early single-bracket run; not in the dataset, available on request).
 
 **Setup.** The DeepJEB OptiStruct deck was converted directly to CalculiX 2.20:
 - Mesh: 158,221 nodes, 96,871 C3D10 elements, 469,383 equations.
@@ -51,7 +51,7 @@ Hypothesis and gates: [plastic_reserve_envelope_math.md](./plastic_reserve_envel
 
 # Step 2: first collapse ramp (10_30, θ = 150°)
 
-Raw output: [evidence/step2_10_30_150_h3.0.json](https://huggingface.co/datasets/HF_ORG/p2i-collapse-envelopes/tree/main/evidence/step2_10_30_150_h3.0.json).
+Raw output: `step2_10_30_150_h3.0.json` (early single-bracket run; not in the dataset, available on request).
 
 **Mesh route.** DeepJEB STEP files are open B-spline shells: 3,990 faces, `SHELL_BASED_SURFACE_MODEL`, and sewing yields 0 solids. The coarse mesh was therefore built from the closed boundary of the deck's fine tetrahedral mesh: Gmsh classify, reparametrize and remesh at a uniform 3 mm. Couplings were mapped as coarse surface nodes within 1 mm of the deck's RBE nodes (bolts 366/317/383/315, pin 793).
 
