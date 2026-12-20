@@ -1,0 +1,4 @@
+modal>=1.0
+numpy
+scikit-learn
+matplotlib

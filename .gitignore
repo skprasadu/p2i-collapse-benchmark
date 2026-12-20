@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+data/
+evidence/
+*.png
+.DS_Store
